@@ -1,0 +1,132 @@
+# DocTag-Engine Default Classification Rules
+# 轻量级文档智能分类默认规则
+
+categories:
+  - name: "技术文档"
+    color: "cyan"
+    keywords:
+      - weight: 3
+        terms: ["API", "SDK", "框架", "架构", "部署", "微服务", "容器", "Kubernetes", "Docker", "CI/CD", "pipeline", "endpoint", "middleware", "repository", "module", "interface", "abstract", "implement"]
+      - weight: 2
+        terms: ["代码", "函数", "模块", "接口", "编译", "调试", "测试", "重构", "版本", "依赖", "配置", "环境", "服务器", "数据库", "缓存", "索引", "算法", "优化", "性能", "并发", "线程", "进程", "异常", "日志"]
+      - weight: 1
+        terms: ["import", "require", "package", "install", "build", "run", "execute", "compile", "deploy", "config", "setup", "init", "main", "app", "server", "client", "router", "controller", "model", "view"]
+    patterns:
+      - "```\\w+"
+      - "import\\s+\\w+"
+      - "from\\s+\\w+\\s+import"
+      - "function\\s+\\w+"
+      - "class\\s+\\w+"
+      - "def\\s+\\w+"
+      - "const\\s+\\w+\\s*="
+      - "#\\s*TODO"
+    extensions: [".py", ".js", ".ts", ".tsx", ".jsx", ".go", ".rs", ".java", ".cpp", ".c", ".h", ".hpp", ".cs", ".rb", ".php", ".swift", ".kt"]
+
+  - name: "AI/ML文档"
+    color: "magenta"
+    keywords:
+      - weight: 3
+        terms: ["neural network", "deep learning", "machine learning", "transformer", "GPT", "BERT", "LLM", "大模型", "人工智能", "机器学习", "深度学习", "神经网络", "训练", "推理", "fine-tune", "微调", "prompt", "embedding", "向量", "token", "attention"]
+      - weight: 2
+        terms: ["PyTorch", "TensorFlow", "scikit-learn", "pandas", "numpy", "matplotlib", "huggingface", "openai", "langchain", "RAG", "agent", "chain-of-thought", "few-shot", "zero-shot", "temperature", "perplexity"]
+      - weight: 1
+        terms: ["tensor", "activation", "softmax", "sigmoid", "relu", "dropout", "batch norm", "layer norm", "convolution", "pooling", "encoder", "decoder", "tokenizer", "vocabulary", "corpus", "pretrained", "checkpoint", "inference"]
+    patterns:
+      - "import\\s+(torch|tensorflow|numpy|pandas|sklearn)"
+      - "from\\s+(transformers|langchain|openai)"
+      - "model\\.(train|eval|predict)"
+      - "nn\\.Module"
+    extensions: [".ipynb", ".pt", ".pth", ".onnx", ".h5", ".pkl"]
+
+  - name: "教程/指南"
+    color: "green"
+    keywords:
+      - weight: 3
+        terms: ["教程", "指南", "入门", "快速开始", "step by step", "how to", "getting started", "tutorial", "guide", "walkthrough", "beginner", "learn", "lesson", "chapter", "练习", "实战", "案例", "example", "demo"]
+      - weight: 2
+        terms: ["第一步", "第二步", "接下来", "然后", "最后", "首先", "安装", "配置", "运行", "测试", "验证", "完成", "注意", "提示", "警告", "重要", "说明", "参考"]
+      - weight: 1
+        terms: ["click", "open", "navigate", "follow", "copy", "paste", "enter", "select", "choose", "type", "press"]
+    patterns:
+      - "#{1,4}\\s+(步骤|Step|Chapter|第.+章)"
+      - "\\d+\\.\\s+\\w+"
+      - "```bash"
+    extensions: [".md", ".rst", ".txt", ".adoc"]
+
+  - name: "财务/商业"
+    color: "yellow"
+    keywords:
+      - weight: 3
+        terms: ["营收", "利润", "资产负债", "现金流", "收入", "支出", "预算", "成本", "投资", "回报", "ROI", "毛利率", "净利率", "EBITDA", "revenue", "profit", "loss", "income", "expense", "budget", "forecast"]
+      - weight: 2
+        terms: ["同比增长", "环比", "财务报表", "资产负债表", "利润表", "现金流量表", "审计", "税务", "汇率", "股价", "市值", "估值", "融资", "并购", "市场份额"]
+      - weight: 1
+        terms: ["美元", "万元", "亿元", "百万", "十亿", "billion", "million", "USD", "CNY", "EUR", "财务年度", "会计期间"]
+    patterns:
+      - "\\$[\\d,]+\\.?\\d*\\s*(million|billion|万|亿)?"
+      - "[\\d,]+\\.?\\d*\\s*(万元|亿元|百万|十亿)"
+      - "\\d+\\.?\\d*%"
+    extensions: [".xlsx", ".xls", ".csv", ".pdf", ".docx"]
+
+  - name: "笔记/备忘"
+    color: "blue"
+    keywords:
+      - weight: 3
+        terms: ["TODO", "FIXME", "NOTE", "HACK", "XXX", "待办", "备忘", "笔记", "记录", "想法", "灵感", "reminder", "memo", "scratch", "draft"]
+      - weight: 2
+        terms: ["记得", "别忘了", "重要", "紧急", "稍后", "明天", "下周", "会议", "讨论", "确认", "审批", "反馈", "跟进", "待定", "进行中", "已完成"]
+      - weight: 1
+        terms: ["idea", "thought", "random", "quick note", "wip", "work in progress", "draft", "rough", "temp"]
+    patterns:
+      - "TODO\\s*[:\\(]?"
+      - "FIXME\\s*[:\\(]?"
+      - "NOTE\\s*[:\\(]?"
+      - "- \\[ \\]"
+      - "- \\[x\\]"
+    extensions: [".md", ".txt", ".org", ".rst"]
+
+  - name: "配置文件"
+    color: "gray"
+    keywords:
+      - weight: 3
+        terms: ["version", "dependencies", "scripts", "config", "settings", "environment", "production", "development", "staging"]
+      - weight: 2
+        terms: ["host", "port", "database", "username", "password", "timeout", "retry", "cache", "logging", "debug", "verbose", "enable", "disable"]
+      - weight: 1
+        terms: ["name", "description", "author", "license", "repository", "homepage", "main", "entry", "output", "input", "source", "target", "build"]
+    patterns:
+      - "^\\w+\\s*[:=]\\s*"
+      - "^\\[[\\w.]+\\]"
+      - "^\\s+\\w+\\s*="
+      - "export\\s+\\w+"
+    extensions: [".yaml", ".yml", ".toml", ".ini", ".cfg", ".conf", ".env", ".json", ".xml", ".properties"]
+
+  - name: "日志文件"
+    color: "red"
+    keywords:
+      - weight: 3
+        terms: ["ERROR", "WARNING", "INFO", "DEBUG", "TRACE", "CRITICAL", "FATAL", "exception", "stacktrace", "traceback"]
+      - weight: 2
+        terms: ["started", "stopped", "connected", "disconnected", "failed", "success", "timeout", "refused", "denied", "unauthorized", "forbidden", "not found"]
+      - weight: 1
+        terms: ["pid", "thread", "timestamp", "level", "logger", "handler", "formatter", "rolling", "rotation"]
+    patterns:
+      - "\\d{4}-\\d{2}-\\d{2}[T ]\\d{2}:\\d{2}:\\d{2}"
+      - "\\[(ERROR|WARN|INFO|DEBUG|TRACE)\\]"
+      - "Exception in thread"
+      - "Traceback \\(most recent"
+    extensions: [".log", ".logs", ".out", ".err"]
+
+  - name: "数据文件"
+    color: "yellow"
+    keywords:
+      - weight: 2
+        terms: ["id", "name", "email", "phone", "address", "city", "country", "date", "time", "amount", "price", "quantity", "status", "type", "category"]
+      - weight: 1
+        terms: ["null", "true", "false", "array", "object", "string", "number", "integer", "float", "boolean", "timestamp", "uuid"]
+    patterns:
+      - '"id"\\s*:'
+      - '"name"\\s*:'
+      - '"email"\\s*:'
+      - '\\[\\s*\\{'
+    extensions: [".json", ".csv", ".tsv", ".xml", ".yaml", ".yml", ".parquet"]
